@@ -1,0 +1,17 @@
+export type MealPlan = 'Solo alojamiento' | 'Desayuno' | 'Media pensión' | 'Pensión completa' | 'All inclusive';
+export type TransferMode = 'Avión' | 'Tren' | 'Bus' | 'Ferry' | 'Traslado privado' | 'Auto de alquiler' | 'Otro' | 'Por cuenta del pasajero';
+export type Excursion = { id: string; name: string; description: string; stayDay: number; time: string };
+export type Transfer = { included: boolean; from: string; to: string };
+export type IntroAttribution = { provider: 'Wikipedia'; title: string; articleUrl: string; revisionId?: number; license: string; licenseUrl: string; retrievedAt: string };
+export type DestinationPhoto = { id: string; source: 'commons' | 'local'; title: string; author: string; license: string; licenseVersion: string; licenseUrl: string; pageUrl: string; fileId?: number; mime: string; width: number; height: number; attribution: string; modified: boolean; rightsConfirmed?: boolean; additionalRightsWarning?: string; dataUrl: string };
+export type City = { id: string; name: string; country: string; nights: number; hotel: string; category: string; meal: MealPlan; intro: string; destinationId?: string; introSourceId?: string; introSourceText?: string; introDestinationKey?: string; introAttribution?: IntroAttribution; destinationPhotos?: DestinationPhoto[]; photoDestinationKey?: string; arrival: Transfer; departure: Transfer; excursions: Excursion[]; connection?: Connection };
+export type Connection = { mode: TransferMode | ''; company: string; serviceNumber: string; origin: string; destination: string; departureDate: string; departureTime: string; arrivalDate: string; arrivalTime: string; overnight: boolean; notes: string };
+export type FlightLeg = { id: string; fromCity: string; fromAirport: string; toCity: string; toAirport: string; dateOut: string; timeOut: string; dateIn: string; timeIn: string; airline: string; number: string };
+export type Trip = { agency: string; agent: string; contact: string; logo: string; title: string; passenger: string; startDate: string; price: string; currency: 'USD' | 'EUR' | 'ARS'; basis: 'Doble' | 'Single'; quoteDate: string; validUntil: string; notes: string; outboundIncluded: boolean; outbound: FlightLeg[]; returnIncluded: boolean; inbound: FlightLeg[]; cities: City[] };
+
+export const uid = () => crypto.randomUUID();
+export const newLeg = (): FlightLeg => ({ id: uid(), fromCity: '', fromAirport: '', toCity: '', toAirport: '', dateOut: '', timeOut: '', dateIn: '', timeIn: '', airline: '', number: '' });
+export const newConnection = (): Connection => ({ mode: '', company: '', serviceNumber: '', origin: '', destination: '', departureDate: '', departureTime: '', arrivalDate: '', arrivalTime: '', overnight: false, notes: '' });
+export const newCity = (): City => ({ id: uid(), name: '', country: '', nights: 2, hotel: '', category: '', meal: 'Desayuno', intro: '', arrival: { included: false, from: 'Aeropuerto', to: 'Hotel' }, departure: { included: false, from: 'Hotel', to: 'Aeropuerto' }, excursions: [] });
+const localDate = (date: Date) => `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+export const initialTrip = (): Trip => ({ agency: '', agent: '', contact: '', logo: '', title: '', passenger: '', startDate: '', price: '', currency: 'USD', basis: 'Doble', quoteDate: localDate(new Date()), validUntil: '', notes: '', outboundIncluded: false, outbound: [newLeg()], returnIncluded: false, inbound: [newLeg()], cities: [newCity()] });

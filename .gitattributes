@@ -1,0 +1,2 @@
+apps/generador-itinerarios/assets/pdfmake-*.js whitespace=-trailing-space
+dist/apps/generador-itinerarios/assets/pdfmake-*.js whitespace=-trailing-space
